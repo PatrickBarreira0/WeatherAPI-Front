@@ -15,7 +15,7 @@ function App() {
 
     try {
       const apiKey = process.env.REACT_APP_API_KEY;
-      const apiUrl = `${process.env.REACT_APP_API_URL}/${city}`;
+      const apiUrl = `${process.env.REACT_APP_API_URL}/weather/${city}`;
 
       const response = await axios.get(apiUrl, {
         headers: {

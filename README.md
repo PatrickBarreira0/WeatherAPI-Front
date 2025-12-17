@@ -15,7 +15,7 @@
     - O arquivo deve conter:
       ```
       REACT_APP_API_KEY="senha"
-      REACT_APP_API_URL=http://localhost:5283/weather
+      REACT_APP_API_URL=http://localhost:5283
       ```
     - Ajuste o `REACT_APP_API_KEY` para corresponder ao valor configurado no `appsettings.json` do backend
     - Ajuste o `REACT_APP_API_URL` se a API estiver rodando em uma porta diferente
