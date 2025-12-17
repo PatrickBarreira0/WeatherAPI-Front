@@ -1,0 +1,19 @@
+.App { text-align: center; }
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+.search-container { margin: 20px; display: flex; gap: 10px; }
+input { padding: 12px; font-size: 18px; border-radius: 5px; border: 2px solid #61dafb; }
+button { padding: 12px 20px; font-size: 18px; border-radius: 5px; border: none; background-color: #61dafb; cursor: pointer; font-weight: bold; }
+.error { color: #ff6b6b; background-color: #412a2a; padding: 10px; border-radius: 5px; }
+.weather-info { margin-top: 30px; padding: 20px; background-color: rgba(255, 255, 255, 0.1); border-radius: 10px; min-width: 400px; }
+.weather-details { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.temperature { font-size: 2.5em; font-weight: bold; margin: 0; }
+.condition { font-style: italic; margin: 0; }
