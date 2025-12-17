@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'; 
-import axios from 'axios';
+import api from './api';
 import './App.css';           
 
 function App() {
@@ -19,61 +19,11 @@ function App() {
     }
 
     try {
-      const apiKey = process.env.REACT_APP_API_KEY;
       const apiUrl = `${process.env.REACT_APP_API_URL}/weather/${city}`;
-
-      const response = await axios.get(apiUrl, {
-        headers: {
-          'X-API-Key': apiKey
-        },
-        timeout: 10000
-      });
-
+      const response = await api.get(apiUrl);
       setWeatherData(response.data);
-
     } catch (err) {
-      if (err.response) {
-        const status = err.response.status;
-        const errorMessage = typeof err.response.data === 'string' 
-          ? err.response.data 
-          : err.response.data?.message || err.response.data?.error || 'Erro desconhecido';
-
-        switch (status) {
-          case 400:
-            setError(`Requisição inválida, verifique se o lugar existe e tente novamente.`);
-            break;
-          case 401:
-            setError('Acesso não autorizado. Verifique sua chave de API.');
-            break;
-          case 403:
-            setError('Acesso negado. Permissões insuficientes.');
-            break;
-          case 404:
-            setError(`Cidade não encontrada. Verifique o nome e tente novamente.`);
-            break;
-          case 429:
-            setError('Muitas requisições. Por favor, aguarde um momento.');
-            break;
-          case 500:
-          case 502:
-          case 503:
-          case 504:
-            setError('Erro no servidor. Tente novamente mais tarde.');
-            break;
-          default:
-            setError(`Erro ao buscar dados: ${status} - ${errorMessage}`);
-        }
-      } else if (err.request) {
-        if (err.code === 'ECONNABORTED') {
-          setError('Tempo de resposta excedido. Verifique sua conexão.');
-        } else if (err.code === 'ERR_NETWORK') {
-          setError('Erro de rede. Verifique sua conexão com a internet.');
-        } else {
-          setError('Não foi possível conectar ao servidor. Verifique se a API está rodando.');
-        }
-      } else {
-        setError(`Erro inesperado: ${err.message || 'Erro desconhecido'}`);
-      }
+      setError(err.message);
     }
   };
 
